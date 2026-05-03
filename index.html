@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kitchen Champions — Pastoral Fit Assessment</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-V7HWQBC97P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-V7HWQBC97P');
+    gtag('event', 'page_view');
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B2A4A;
+      --gold: #C4953A;
+      --off-white: #F5F1E8;
+      --dark-gray: #3A3A3A;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--off-white);
+      color: var(--dark-gray);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    *:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ======== HERO ======== */
+    #section-hero {
+      background: var(--navy);
+      padding: 80px 24px 100px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 24px;
+      font-family: Georgia, serif;
+    }
+
+    .hero-headline {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--white);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      line-height: 1.25;
+      font-family: Georgia, serif;
+    }
+
+    .hero-subheadline {
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(255,255,255,0.80);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+      font-family: Georgia, serif;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 16px 48px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      min-height: 56px;
+      min-width: 56px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.88; }
+
+    /* ======== DIVIDER ======== */
+    .gold-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 0;
+      display: block;
+    }
+
+    /* ======== ASSESSMENT ======== */
+    #section-assessment {
+      display: none;
+      background: var(--off-white);
+    }
+
+    .progress-bar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--off-white);
+      padding-bottom: 6px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(196,149,58,0.2);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .progress-label {
+      font-family: Georgia, serif;
+      font-size: 12px;
+      color: var(--gold);
+      text-align: right;
+      padding: 6px 20px 0;
+      letter-spacing: 0.05em;
+    }
+
+    .question-screen {
+      display: none;
+      padding: 56px 24px 72px;
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 80vh;
+    }
+
+    .question-screen.active { display: block; }
+
+    .question-eyebrow {
+      font-size: 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 20px;
+      font-family: Georgia, serif;
+    }
+
+    .question-text {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      line-height: 1.3;
+      margin-bottom: 36px;
+    }
+
+    .option-card {
+      display: block;
+      width: 100%;
+      background: var(--white);
+      border: 2px solid rgba(196,149,58,0.4);
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: var(--dark-gray);
+      cursor: pointer;
+      text-align: left;
+      min-height: 56px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      line-height: 1.4;
+    }
+
+    .option-card:hover { border-color: var(--gold); }
+
+    .option-card.selected,
+    .option-card.multi-selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    .continue-btn {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 16px 24px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      min-height: 56px;
+      margin-top: 24px;
+      transition: opacity 0.2s;
+    }
+
+    .continue-btn:hover { opacity: 0.88; }
+
+    .q6-textarea {
+      width: 100%;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: var(--dark-gray);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--white);
+      resize: vertical;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* ======== MEMO ======== */
+    #section-memo {
+      display: none;
+      background: var(--navy);
+      padding: 80px 24px 72px;
+    }
+
+    .memo-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .memo-eyebrow {
+      font-size: 14px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: Georgia, serif;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .memo-headline {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--white);
+      font-family: Georgia, serif;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .memo-date {
+      font-size: 16px;
+      font-style: italic;
+      color: rgba(255,255,255,0.70);
+      font-family: Georgia, serif;
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .memo-paragraph {
+      font-size: 20px;
+      color: rgba(255,255,255,0.90);
+      font-family: Georgia, serif;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    /* ======== ARCHETYPES ======== */
+    #section-archetypes {
+      display: none;
+      background: var(--navy);
+      padding: 0 24px 80px;
+    }
+
+    .archetypes-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .archetypes-box {
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 40px 36px;
+    }
+
+    .archetypes-headline {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      margin-bottom: 36px;
+      line-height: 1.3;
+    }
+
+    .archetype {
+      margin-bottom: 32px;
+    }
+
+    .archetype:last-child { margin-bottom: 0; }
+
+    .archetype-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+
+    .archetype-desc {
+      font-size: 18px;
+      color: rgba(255,255,255,0.90);
+      font-family: Georgia, serif;
+      line-height: 1.7;
+    }
+
+    /* ======== NEWSLETTER COPY ======== */
+    #section-newsletter {
+      display: none;
+      background: var(--off-white);
+      padding: 72px 24px 64px;
+    }
+
+    .newsletter-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .section-headline {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      margin-bottom: 12px;
+    }
+
+    .section-subheadline {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--dark-gray);
+      font-family: Georgia, serif;
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+
+    .q5-banner {
+      background: var(--navy);
+      color: rgba(255,255,255,0.85);
+      font-family: Georgia, serif;
+      font-size: 16px;
+      padding: 20px 28px;
+      border-radius: 4px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .copy-block {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .copy-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .copy-block-label {
+      font-size: 12px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: Georgia, serif;
+    }
+
+    .copy-btn {
+      background: var(--navy);
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 14px;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      min-height: 36px;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover { opacity: 0.8; }
+
+    .copy-block-text {
+      font-size: 14px;
+      color: var(--dark-gray);
+      font-family: Georgia, serif;
+      line-height: 1.75;
+    }
+
+    .link-placeholder {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ======== CONTACT FORM ======== */
+    #section-contact {
+      display: none;
+      background: var(--off-white);
+      padding: 0 24px 100px;
+    }
+
+    .contact-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-headline {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      margin-bottom: 12px;
+    }
+
+    .contact-subheadline {
+      font-size: 16px;
+      color: rgba(27,42,74,0.70);
+      font-family: Georgia, serif;
+      margin-bottom: 48px;
+      line-height: 1.65;
+    }
+
+    .form-field {
+      margin-bottom: 28px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: Georgia, serif;
+      margin-bottom: 8px;
+    }
+
+    .form-input, .form-select {
+      display: block;
+      width: 100%;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: var(--dark-gray);
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 4px;
+      padding: 14px 16px;
+      min-height: 56px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231B2A4A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    .form-submit {
+      display: block;
+      width: 100%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 16px 24px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      min-height: 56px;
+      margin-top: 36px;
+      transition: opacity 0.2s;
+    }
+
+    .form-submit:hover { opacity: 0.88; }
+
+    /* ======== SUCCESS STATE ======== */
+    #section-success {
+      display: none;
+      background: var(--off-white);
+      padding: 80px 24px 100px;
+      text-align: center;
+    }
+
+    .success-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .success-headline {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      margin-bottom: 24px;
+    }
+
+    .success-body {
+      font-size: 18px;
+      color: var(--dark-gray);
+      font-family: Georgia, serif;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .success-link-box {
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 28px;
+      background: var(--white);
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .success-link-text {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      color: var(--navy);
+      word-break: break-all;
+      display: block;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* ======== TOAST ======== */
+    #toast {
+      position: fixed;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy);
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 16px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 9999;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 480px) {
+      .hero-headline { font-size: 26px; }
+      .question-text { font-size: 22px; }
+      .memo-headline { font-size: 26px; }
+      .archetypes-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SECTION 1: HERO -->
+<section id="section-hero">
+  <p class="hero-eyebrow">For Pastors and Church Leaders</p>
+  <h1 class="hero-headline">Is Kitchen Champions a fit for your congregation?</h1>
+  <p class="hero-subheadline">Five questions. A two-paragraph memo. Newsletter content you can use today, or set aside without obligation.</p>
+  <button class="btn-primary" id="btn-begin" onclick="beginAssessment()">Begin the assessment</button>
+</section>
+
+<!-- SECTION 2: ASSESSMENT -->
+<section id="section-assessment" aria-label="Assessment">
+  <div class="progress-bar-wrapper">
+    <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" id="progress-bar-aria">
+      <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progress-label" aria-live="polite">Question 1 of 5</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="question-screen active" id="q1" role="group" aria-labelledby="q1-text">
+    <p class="question-eyebrow">Question 1 of 5 &nbsp;·&nbsp; About Your Congregation</p>
+    <h2 class="question-text" id="q1-text">Approximately how many of your members are sixty-five or older?</h2>
+    <button class="option-card" onclick="selectSingle('q1', 'Fewer than 25', this)">Fewer than 25</button>
+    <button class="option-card" onclick="selectSingle('q1', '25 to 75', this)">25 to 75</button>
+    <button class="option-card" onclick="selectSingle('q1', '75 to 200', this)">75 to 200</button>
+    <button class="option-card" onclick="selectSingle('q1', 'More than 200', this)">More than 200</button>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-screen" id="q2" role="group" aria-labelledby="q2-text">
+    <p class="question-eyebrow">Question 2 of 5 &nbsp;·&nbsp; What You Observe</p>
+    <h2 class="question-text" id="q2-text">Of those senior members, about how many live alone or have lost a spouse?</h2>
+    <button class="option-card" onclick="selectSingle('q2', 'A few', this)">A few</button>
+    <button class="option-card" onclick="selectSingle('q2', 'About a quarter', this)">About a quarter</button>
+    <button class="option-card" onclick="selectSingle('q2', 'About half', this)">About half</button>
+    <button class="option-card" onclick="selectSingle('q2', 'More than half', this)">More than half</button>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-screen" id="q3" role="group" aria-labelledby="q3-text">
+    <p class="question-eyebrow">Question 3 of 5 &nbsp;·&nbsp; Current Fellowship</p>
+    <h2 class="question-text" id="q3-text">Does your congregation already offer a program that brings seniors together regularly outside of services?</h2>
+    <button class="option-card" onclick="selectSingle('q3', 'No, this is a gap we have noticed', this)">No, this is a gap we have noticed</button>
+    <button class="option-card" onclick="selectSingle('q3', 'Informally, but nothing structured', this)">Informally, but nothing structured</button>
+    <button class="option-card" onclick="selectSingle('q3', 'Yes, social fellowship of some kind', this)">Yes, social fellowship of some kind</button>
+    <button class="option-card" onclick="selectSingle('q3', 'Yes, including shared meals', this)">Yes, including shared meals</button>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-screen" id="q4" role="group" aria-labelledby="q4-text">
+    <p class="question-eyebrow">Question 4 of 5 &nbsp;·&nbsp; What You Notice</p>
+    <h2 class="question-text" id="q4-text">When you think about your most isolated senior members, which of these do you observe? Choose all that apply.</h2>
+    <button class="option-card" onclick="toggleMulti('q4', 'They skip meals or eat the same simple things repeatedly', this)">They skip meals or eat the same simple things repeatedly</button>
+    <button class="option-card" onclick="toggleMulti('q4', 'They show up to church but leave quickly', this)">They show up to church but leave quickly</button>
+    <button class="option-card" onclick="toggleMulti('q4', 'They mention the spouse who used to cook', this)">They mention the spouse who used to cook</button>
+    <button class="option-card" onclick="toggleMulti('q4', 'They have stopped hosting in their homes', this)">They have stopped hosting in their homes</button>
+    <button class="option-card" onclick="toggleMulti('q4', 'They seem to have fewer reasons to leave the house', this)">They seem to have fewer reasons to leave the house</button>
+    <button class="option-card" onclick="toggleMulti('q4', 'I do not have enough visibility to say', this)">I do not have enough visibility to say</button>
+    <button class="continue-btn" onclick="advanceFromQ4()">Continue</button>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-screen" id="q5" role="group" aria-labelledby="q5-text">
+    <p class="question-eyebrow">Question 5 of 5 &nbsp;·&nbsp; If You Decided to Share</p>
+    <h2 class="question-text" id="q5-text">If you concluded Kitchen Champions belongs in your newsletter, what would help most from us?</h2>
+    <button class="option-card" onclick="selectSingle('q5', 'Just the link, I will write the introduction myself', this)">Just the link, I will write the introduction myself</button>
+    <button class="option-card" onclick="selectSingle('q5', 'Drafted newsletter copy I can adapt', this)">Drafted newsletter copy I can adapt</button>
+    <button class="option-card" onclick="selectSingle('q5', 'A short call with the founder before I share anything', this)">A short call with the founder before I share anything</button>
+    <button class="option-card" onclick="selectSingle('q5', 'A printed bulletin insert I can hand to specific members', this)">A printed bulletin insert I can hand to specific members</button>
+  </div>
+
+  <!-- Q6 (optional) -->
+  <div class="question-screen" id="q6" role="group" aria-labelledby="q6-text">
+    <p class="question-eyebrow">Optional</p>
+    <h2 class="question-text" id="q6-text">Anything else you want Sam to know about your congregation before he hears from you?</h2>
+    <textarea class="q6-textarea" id="q6-input" rows="4" placeholder="Leave blank if there is nothing to add. This is for context, not a required answer." aria-label="Optional context for Sam"></textarea>
+    <button class="continue-btn" onclick="finishAssessment()">See my assessment</button>
+  </div>
+</section>
+
+<!-- SECTION 3: MEMO -->
+<section id="section-memo" aria-label="Pastoral Fit Assessment Memo">
+  <div class="memo-inner">
+    <p class="memo-eyebrow">Pastoral Fit Assessment</p>
+    <h2 class="memo-headline">For your discernment.</h2>
+    <p class="memo-date" id="memo-date"></p>
+    <p class="memo-paragraph" id="memo-para1"></p>
+    <p class="memo-paragraph" id="memo-para2"></p>
+  </div>
+</section>
+
+<!-- SECTION 4: ARCHETYPES -->
+<section id="section-archetypes" aria-label="Three members who might benefit most">
+  <div class="archetypes-inner">
+    <div class="archetypes-box">
+      <h3 class="archetypes-headline">Three members of your congregation who might benefit most.</h3>
+      <div class="archetype">
+        <p class="archetype-title">The widower who keeps showing up.</p>
+        <p class="archetype-desc">He comes to coffee hour every week, but he goes home alone, and he has not hosted anyone in his kitchen since his wife passed. Kitchen Champions gives him a reason to set the table again.</p>
+      </div>
+      <div class="archetype">
+        <p class="archetype-title">The capable cook who has run out of audience.</p>
+        <p class="archetype-desc">She fed her family for forty years, and she still knows how to make a roast that would feed twelve. The skill is intact. The dinner table is empty. We give her a place to bring the roast.</p>
+      </div>
+      <div class="archetype">
+        <p class="archetype-title">The quiet member you have been watching.</p>
+        <p class="archetype-desc">He has not said anything is wrong, but you have noticed the rhythm has changed. We do not pull people out of isolation by asking them how they are doing. We pull them out by giving them somewhere to be on a Tuesday evening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: NEWSLETTER COPY -->
+<section id="section-newsletter" aria-label="Newsletter copy">
+  <div class="newsletter-inner">
+    <span class="gold-divider" style="margin-bottom: 56px;"></span>
+    <h2 class="section-headline">Newsletter copy you can use today.</h2>
+    <p class="section-subheadline">Three lengths. Pick one, copy, paste. Each link is uniquely tagged so we can tell you how many members from your congregation took the quiz.</p>
+
+    <div id="q5-banner-container"></div>
+
+    <!-- JUST THE LINK (shown only if Q5 = "Just the link...") -->
+    <div class="copy-block" id="block-just-link" style="display:none;">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Just the Link</span>
+        <button class="copy-btn" onclick="copyBlock('just-link')">Copy</button>
+      </div>
+      <p class="copy-block-text" id="text-just-link"></p>
+    </div>
+
+    <!-- SHORT -->
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Short</span>
+        <button class="copy-btn" onclick="copyBlock('short')">Copy</button>
+      </div>
+      <p class="copy-block-text" id="text-short">Several of our members have asked about ways to stay connected through cooking and shared meals. A small program called Kitchen Champions matches adults sixty and older into groups of five who cook together in each other's homes every two weeks. Take the two-minute Kitchen Personality Quiz here: <span id="link-short" class="link-placeholder"></span>. There is no obligation.</p>
+    </div>
+
+    <!-- MEDIUM -->
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Medium</span>
+        <button class="copy-btn" onclick="copyBlock('medium')">Copy</button>
+      </div>
+      <p class="copy-block-text" id="text-medium">We are sharing a program some of you may want to know about. Kitchen Champions is a small-group cooking circle for adults sixty and older. Members are matched into groups of five and take turns hosting biweekly cooking sessions in their own homes. Each member receives a personalized cookbook of fifty recipes chosen from the Enriched Cook collection, matched to their dietary needs and flavor preferences. The program runs for eight weeks. The friendships, by design, last longer. Founded by Sam Fairchild, with a culinary team led by Chef George Armstrong of Sarasota's Rosemary and Thyme. Take the Kitchen Personality Quiz to see if it might be for you: <span id="link-medium" class="link-placeholder"></span>.</p>
+    </div>
+
+    <!-- LONG -->
+    <div class="copy-block">
+      <div class="copy-block-header">
+        <span class="copy-block-label">Long</span>
+        <button class="copy-btn" onclick="copyBlock('long')">Copy</button>
+      </div>
+      <p class="copy-block-text" id="text-long">A note about a program we have been asked to share. Kitchen Champions is a small-group cooking circle for adults sixty and older, designed by founder Sam Fairchild after watching his own mother spend the last two years of her life eating standing up at the kitchen counter. She did not need another meal. She needed a table. The program matches members into groups of five based on flavor preferences, dietary needs, and communication style. Each group meets every two weeks for eight weeks, in rotating member homes, cooking together using recipes chosen specifically for them. Every member receives their own copy of the Enriched Cook, a personalized cookbook of fifty recipes, plus Elevate, a volume of professional kitchen secrets. The program ends after eight weeks. The friendships do not. If you, or someone you love in our congregation, has wondered whether there might still be a place to be expected on a Tuesday evening, the answer might be yes. Take the two-minute Kitchen Personality Quiz here: <span id="link-long" class="link-placeholder"></span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: CONTACT FORM -->
+<section id="section-contact" aria-label="Pastor contact information">
+  <div class="contact-inner">
+    <h2 class="contact-headline">Tell us where to find you.</h2>
+    <p class="contact-subheadline">We will not add you to a mailing list. We will not contact your members directly. We will reach out only to you, only once, unless you tell us otherwise.</p>
+
+    <form id="contact-form" onsubmit="submitForm(event)">
+      <input type="hidden" name="source" value="pastor_assessment">
+      <input type="hidden" name="pastor_link" id="hidden-pastor-link" value="">
+      <input type="hidden" name="fit_category" id="hidden-fit-category" value="">
+      <input type="hidden" name="q1_senior_count" id="hidden-q1" value="">
+      <input type="hidden" name="q2_isolation_count" id="hidden-q2" value="">
+      <input type="hidden" name="q3_existing_fellowship" id="hidden-q3" value="">
+      <input type="hidden" name="q4_observations" id="hidden-q4" value="">
+      <input type="hidden" name="q5_share_preference" id="hidden-q5" value="">
+      <input type="hidden" name="q6_optional_context" id="hidden-q6" value="">
+
+      <div class="form-field">
+        <label class="form-label" for="field-name">Your Name and Title</label>
+        <input class="form-input" type="text" id="field-name" name="pastor_name" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="field-church">Church or Parish Name</label>
+        <input class="form-input" type="text" id="field-church" name="church_name" autocomplete="organization" oninput="onChurchNameChange()" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="field-town">Town</label>
+        <input class="form-input" type="text" id="field-town" name="town" autocomplete="address-level2" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="field-email">Your Email</label>
+        <input class="form-input" type="email" id="field-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="field-phone">Your Phone (Optional)</label>
+        <input class="form-input" type="tel" id="field-phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="field-contact">Best Way to Reach You</label>
+        <select class="form-select" id="field-contact" name="contact_preference" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="Email is fine">Email is fine</option>
+          <option value="Phone call within business hours">Phone call within business hours</option>
+          <option value="Phone call evening or weekend">Phone call evening or weekend</option>
+          <option value="I will reach out to you when I am ready">I will reach out to you when I am ready</option>
+        </select>
+      </div>
+
+      <button class="form-submit" type="submit">Send my assessment to Sam</button>
+    </form>
+  </div>
+</section>
+
+<!-- SUCCESS STATE -->
+<section id="section-success" aria-label="Submission confirmed">
+  <div class="success-inner">
+    <h2 class="success-headline" id="success-headline"></h2>
+    <p class="success-body" id="success-body"></p>
+    <div class="success-link-box">
+      <span class="success-link-text" id="success-link-text"></span>
+      <button class="copy-btn" onclick="copySuccessLink()" style="width:100%; border-radius:50px; font-size:16px; padding:12px 24px; min-height:48px;">Copy your unique link</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite">Copied to your clipboard</div>
+
+<script>
+  // ======== STATE ========
+  const answers = { q1: null, q2: null, q3: null, q4: [], q5: null, q6: '' };
+  let currentQuestion = 1;
+  let pastorLinkGenerated = false;
+  let currentPastorLink = '';
+
+  // ======== HELPERS ========
+  function getLocalDate() {
+    const d = new Date();
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+  }
+
+  function generateChurchSlug(name) {
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  }
+
+  function buildPastorLink(churchName) {
+    if (!churchName || !churchName.trim()) return null;
+    const slug = generateChurchSlug(churchName);
+    if (!slug) return null;
+    return 'https://kitchenchampions.club/?ref=' + slug + '&utm_source=newsletter&utm_medium=church&utm_campaign=pastor_share';
+  }
+
+  function getFitCategory() {
+    const q1 = answers.q1, q2 = answers.q2, q3 = answers.q3;
+    const q1Large = ['75 to 200', 'More than 200'].includes(q1);
+    const q2High = ['About half', 'More than half'].includes(q2);
+    const q3NoProgram = ['No, this is a gap we have noticed', 'Informally, but nothing structured'].includes(q3);
+    if (q1Large && q2High && q3NoProgram) return 'strong fit';
+
+    const q1Med = ['25 to 75', '75 to 200', 'More than 200'].includes(q1);
+    const q2Med = ['About a quarter', 'About half', 'More than half'].includes(q2);
+    const q3NotMeals = q3 !== 'Yes, including shared meals';
+    if (q1Med && q2Med && q3NotMeals) return 'good fit';
+
+    return 'exploratory fit';
+  }
+
+  function paraphraseQ1Q2() {
+    const q1p = {
+      'Fewer than 25': 'a smaller senior population, under 25 members',
+      '25 to 75': 'a senior population in the 25 to 75 range',
+      '75 to 200': 'a senior population in the 75 to 200 range',
+      'More than 200': 'a senior population of more than 200 members'
+    };
+    const q2p = {
+      'A few': 'with a small number living alone or widowed',
+      'About a quarter': 'with about a quarter living alone or widowed',
+      'About half': 'with about half living alone or widowed',
+      'More than half': 'with more than half living alone or widowed'
+    };
+    return (q1p[answers.q1] || '') + ', ' + (q2p[answers.q2] || '');
+  }
+
+  function paraphraseQ3() {
+    const q3p = {
+      'No, this is a gap we have noticed': 'a gap in structured fellowship outside of services that you have already noticed',
+      'Informally, but nothing structured': 'informal fellowship but nothing structured to bring seniors together regularly',
+      'Yes, social fellowship of some kind': 'some existing social fellowship outside of services',
+      'Yes, including shared meals': 'existing fellowship that already includes shared meals'
+    };
+    return q3p[answers.q3] || '';
+  }
+
+  function synthesizeQ4() {
+    const q4 = answers.q4;
+    if (!q4 || q4.length === 0 || q4.includes('I do not have enough visibility to say')) {
+      return 'you have noted that visibility into the daily lives of isolated members is limited \u2014 which is itself a meaningful observation';
+    }
+    const phrases = [];
+    if (q4.includes('They skip meals or eat the same simple things repeatedly')) phrases.push('the meals get smaller');
+    if (q4.includes('They mention the spouse who used to cook')) phrases.push('the spouse who used to cook is still mentioned in the present tense');
+    if (q4.includes('They have stopped hosting in their homes')) phrases.push('the table that once had four chairs has only one');
+    if (q4.includes('They show up to church but leave quickly')) phrases.push('they show up but leave before the conversation starts');
+    if (q4.includes('They seem to have fewer reasons to leave the house')) phrases.push('there seem to be fewer reasons to leave the house');
+    if (phrases.length === 0) return 'the isolation is quiet and present';
+    if (phrases.length === 1) return phrases[0];
+    const last = phrases.pop();
+    return phrases.join(', ') + ', and ' + last;
+  }
+
+  // ======== FLOW ========
+  function beginAssessment() {
+    gtag('event', 'assessment_started');
+    document.getElementById('section-assessment').style.display = 'block';
+    document.getElementById('section-assessment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateProgress(1);
+  }
+
+  function updateProgress(qNum) {
+    const pct = (Math.min(qNum, 5) / 5) * 100;
+    document.getElementById('progress-bar-fill').style.width = pct + '%';
+    document.getElementById('progress-bar-aria').setAttribute('aria-valuenow', Math.min(qNum, 5));
+    if (qNum <= 5) {
+      document.getElementById('progress-label').textContent = 'Question ' + qNum + ' of 5';
+    } else {
+      document.getElementById('progress-label').textContent = '5 of 5 — Optional follow-up';
+    }
+  }
+
+  function showQuestion(n) {
+    document.querySelectorAll('.question-screen').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById('q' + n);
+    if (el) el.classList.add('active');
+    updateProgress(n);
+    document.getElementById('section-assessment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectSingle(qKey, value, btn) {
+    answers[qKey] = value;
+    const screen = btn.closest('.question-screen');
+    screen.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    btn.classList.add('selected');
+
+    setTimeout(() => {
+      if (qKey === 'q5') {
+        showQuestion(6);
+      } else {
+        const next = parseInt(qKey.replace('q', '')) + 1;
+        showQuestion(next);
+      }
+    }, 300);
+  }
+
+  function toggleMulti(qKey, value, btn) {
+    const idx = answers[qKey].indexOf(value);
+    if (idx > -1) {
+      answers[qKey].splice(idx, 1);
+      btn.classList.remove('multi-selected');
+    } else {
+      answers[qKey].push(value);
+      btn.classList.add('multi-selected');
+    }
+  }
+
+  function advanceFromQ4() {
+    showQuestion(5);
+  }
+
+  function finishAssessment() {
+    answers.q6 = document.getElementById('q6-input').value || '';
+    renderResults();
+    gtag('event', 'assessment_completed');
+  }
+
+  // ======== RENDER RESULTS ========
+  function renderResults() {
+    document.getElementById('section-assessment').style.display = 'none';
+
+    // Memo
+    const fit = getFitCategory();
+    document.getElementById('memo-date').textContent = 'Prepared ' + getLocalDate();
+    document.getElementById('memo-para1').textContent =
+      'Based on what you have shared, Kitchen Champions appears to be a ' + fit +
+      ' for your congregation. You described ' + paraphraseQ1Q2() +
+      ', and ' + paraphraseQ3() + '.';
+    document.getElementById('memo-para2').textContent =
+      'What you notice about your isolated members aligns with what we hear from sixty-eight-year-old widows in Madison and Sarasota: ' +
+      synthesizeQ4() +
+      '. This is the gap Kitchen Champions was built to address, and it is the gap your discernment is most equipped to recognize.';
+    document.getElementById('section-memo').style.display = 'block';
+    document.getElementById('section-archetypes').style.display = 'block';
+
+    // Q5 banner
+    renderQ5Banner();
+
+    // Newsletter
+    updateNewsletterLinks();
+    document.getElementById('section-newsletter').style.display = 'block';
+    document.getElementById('section-contact').style.display = 'block';
+
+    // Populate hidden fields
+    document.getElementById('hidden-fit-category').value = fit;
+    document.getElementById('hidden-q1').value = answers.q1 || '';
+    document.getElementById('hidden-q2').value = answers.q2 || '';
+    document.getElementById('hidden-q3').value = answers.q3 || '';
+    document.getElementById('hidden-q4').value = answers.q4.join(', ');
+    document.getElementById('hidden-q5').value = answers.q5 || '';
+    document.getElementById('hidden-q6').value = answers.q6 || '';
+
+    document.getElementById('section-memo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderQ5Banner() {
+    const container = document.getElementById('q5-banner-container');
+    container.innerHTML = '';
+    const q5 = answers.q5;
+    if (q5 === 'A short call with the founder before I share anything') {
+      const banner = document.createElement('div');
+      banner.className = 'q5-banner';
+      banner.textContent = 'Sam will reach out within twenty-four hours to schedule a call before you share anything. The newsletter copy below is for your reference in the meantime.';
+      container.appendChild(banner);
+    } else if (q5 === 'A printed bulletin insert I can hand to specific members') {
+      const banner = document.createElement('div');
+      banner.className = 'q5-banner';
+      banner.textContent = 'Sam will mail a stack of printed bulletin inserts to your church office within five business days. The newsletter copy below is for your digital newsletter in the meantime.';
+      container.appendChild(banner);
+    }
+    if (q5 === 'Just the link, I will write the introduction myself') {
+      document.getElementById('block-just-link').style.display = 'block';
+    }
+  }
+
+  // ======== PASTOR LINK / NEWSLETTER ========
+  const LINK_PLACEHOLDER_TEXT = '[your unique link will appear here once you tell us your church name below]';
+
+  function onChurchNameChange() {
+    const name = document.getElementById('field-church').value;
+    const link = buildPastorLink(name);
+    currentPastorLink = link || '';
+    document.getElementById('hidden-pastor-link').value = currentPastorLink;
+
+    if (link && !pastorLinkGenerated) {
+      pastorLinkGenerated = true;
+      gtag('event', 'pastor_link_generated');
+    }
+    updateNewsletterLinks();
+  }
+
+  function updateNewsletterLinks() {
+    const name = document.getElementById('field-church') ? document.getElementById('field-church').value : '';
+    const link = buildPastorLink(name);
+    const displayText = link || LINK_PLACEHOLDER_TEXT;
+    const isPlaceholder = !link;
+
+    ['short', 'medium', 'long'].forEach(function(id) {
+      const el = document.getElementById('link-' + id);
+      if (!el) return;
+      el.textContent = displayText;
+      if (isPlaceholder) {
+        el.className = 'link-placeholder';
+      } else {
+        el.className = '';
+        el.style.color = 'inherit';
+      }
+    });
+
+    const justLinkEl = document.getElementById('text-just-link');
+    if (justLinkEl) {
+      justLinkEl.textContent = displayText;
+      justLinkEl.className = isPlaceholder ? 'copy-block-text link-placeholder' : 'copy-block-text';
+    }
+  }
+
+  function getCopyText(blockId) {
+    const name = document.getElementById('field-church') ? document.getElementById('field-church').value : '';
+    const link = buildPastorLink(name) || LINK_PLACEHOLDER_TEXT;
+
+    const shortText = 'Several of our members have asked about ways to stay connected through cooking and shared meals. A small program called Kitchen Champions matches adults sixty and older into groups of five who cook together in each other\u2019s homes every two weeks. Take the two-minute Kitchen Personality Quiz here: ' + link + '. There is no obligation.';
+
+    const mediumText = 'We are sharing a program some of you may want to know about. Kitchen Champions is a small-group cooking circle for adults sixty and older. Members are matched into groups of five and take turns hosting biweekly cooking sessions in their own homes. Each member receives a personalized cookbook of fifty recipes chosen from the Enriched Cook collection, matched to their dietary needs and flavor preferences. The program runs for eight weeks. The friendships, by design, last longer. Founded by Sam Fairchild, with a culinary team led by Chef George Armstrong of Sarasota\u2019s Rosemary and Thyme. Take the Kitchen Personality Quiz to see if it might be for you: ' + link + '.';
+
+    const longText = 'A note about a program we have been asked to share. Kitchen Champions is a small-group cooking circle for adults sixty and older, designed by founder Sam Fairchild after watching his own mother spend the last two years of her life eating standing up at the kitchen counter. She did not need another meal. She needed a table. The program matches members into groups of five based on flavor preferences, dietary needs, and communication style. Each group meets every two weeks for eight weeks, in rotating member homes, cooking together using recipes chosen specifically for them. Every member receives their own copy of the Enriched Cook, a personalized cookbook of fifty recipes, plus Elevate, a volume of professional kitchen secrets. The program ends after eight weeks. The friendships do not. If you, or someone you love in our congregation, has wondered whether there might still be a place to be expected on a Tuesday evening, the answer might be yes. Take the two-minute Kitchen Personality Quiz here: ' + link + '.';
+
+    switch (blockId) {
+      case 'short': return shortText;
+      case 'medium': return mediumText;
+      case 'long': return longText;
+      case 'just-link': return link;
+      default: return '';
+    }
+  }
+
+  function copyBlock(blockId) {
+    const text = getCopyText(blockId);
+    copyToClipboard(text, function() {
+      gtag('event', 'newsletter_copy_copied', { length: blockId });
+      showToast();
+    });
+  }
+
+  function copySuccessLink() {
+    copyToClipboard(currentPastorLink || LINK_PLACEHOLDER_TEXT, function() {
+      showToast();
+    });
+  }
+
+  function copyToClipboard(text, callback) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(callback).catch(function() {
+        fallbackCopy(text, callback);
+      });
+    } else {
+      fallbackCopy(text, callback);
+    }
+  }
+
+  function fallbackCopy(text, callback) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      if (callback) callback();
+    } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('visible');
+    setTimeout(function() { toast.classList.remove('visible'); }, 2000);
+  }
+
+  // ======== FORM SUBMISSION ========
+  function submitForm(e) {
+    e.preventDefault();
+    gtag('event', 'pastor_form_submitted');
+
+    const form = document.getElementById('contact-form');
+    const formData = new FormData(form);
+
+    fetch('https://formspree.io/f/xkokeero', {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(res) {
+      if (res.ok) {
+        showSuccessState();
+      } else {
+        alert('There was a problem sending your assessment. Please try again, or email Sam directly.');
+      }
+    }).catch(function() {
+      alert('There was a problem sending your assessment. Please check your connection and try again.');
+    });
+  }
+
+  function showSuccessState() {
+    const nameVal = document.getElementById('field-name').value.trim();
+    const firstName = nameVal.split(' ')[0] || 'Pastor';
+    const contactPref = document.getElementById('field-contact').value;
+
+    const reachPhraseMap = {
+      'Email is fine': 'by email within twenty-four hours',
+      'Phone call within business hours': 'by phone during business hours this week',
+      'Phone call evening or weekend': 'by phone in the evening this week',
+      'I will reach out to you when I am ready': 'once you reach out'
+    };
+    const reachPhrase = reachPhraseMap[contactPref] || 'within twenty-four hours';
+
+    document.getElementById('success-headline').textContent = 'Thank you, ' + firstName + '.';
+    document.getElementById('success-body').textContent =
+      'Your assessment has been sent. Sam will reach out ' + reachPhrase +
+      '. Your unique church link is below. Use it whenever you are ready, or set it aside if you decide Kitchen Champions is not the right fit. Either answer is welcome.';
+    document.getElementById('success-link-text').textContent = currentPastorLink || LINK_PLACEHOLDER_TEXT;
+
+    document.getElementById('section-contact').style.display = 'none';
+    document.getElementById('section-success').style.display = 'block';
+    document.getElementById('section-success').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Init link placeholders on page load
+  window.addEventListener('DOMContentLoaded', function() {
+    updateNewsletterLinks();
+  });
+</script>
+</body>
+</html>
